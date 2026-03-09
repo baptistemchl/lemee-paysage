@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night:        #0C1A0E;
+  --night-mid:    #111F12;
+  --night-light:  #172918;
+  --lime:         #7AB340;
+  --lime-dark:    #5A8A20;
+  --lime-light:   #96CC55;
+  --snow:         #FFFFFF;
+  --pearl:        #EEF2EE;
+  --silver:       #B8C8BA;
+  --muted:        #6E8870;
+  --bark:         #3D2B1F;
+}
+
+html { scroll-behavior: smooth; }
+
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--night); }
+::-webkit-scrollbar-thumb { background: var(--lime-dark); border-radius: 3px; }
+::selection               { background: var(--lime); color: var(--night); }
+
+body {
+  font-family: var(--font-cormorant), Georgia, serif;
+  background: var(--night);
+  color: var(--pearl);
+}
+
+/* ── Scroll reveal ─────────────────── */
+.reveal,.reveal-left,.reveal-right {
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1),
+              transform 0.85s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal      { transform:translateY(32px); }
+.reveal-left { transform:translateX(-32px); }
+.reveal-right{ transform:translateX(32px); }
+.reveal.visible,.reveal-left.visible,.reveal-right.visible { opacity:1; transform:none; }
+.delay-100{transition-delay:.1s}.delay-200{transition-delay:.2s}
+.delay-300{transition-delay:.3s}.delay-400{transition-delay:.4s}
+
+/* ── Lime accent line ──────────────── */
+.lime-line::after,.lime-line-center::after {
+  content:''; display:block; width:44px; height:2px;
+  background:linear-gradient(90deg, var(--lime), var(--lime-light));
+  margin-top:12px; border-radius:2px;
+}
+.lime-line-center::after { margin:12px auto 0; }
+
+/* ── Buttons ───────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center gap-3 font-sans font-semibold text-[11px] tracking-[0.25em] uppercase px-8 py-4 transition-all duration-300;
+  background: var(--lime);
+  color: var(--night);
+}
+.btn-primary:hover {
+  background: var(--lime-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(122,179,64,0.3);
+}
+.btn-outline {
+  @apply inline-flex items-center gap-3 font-sans font-semibold text-[11px] tracking-[0.25em] uppercase px-8 py-4 transition-all duration-300;
+  border: 1px solid rgba(122,179,64,0.5);
+  color: var(--lime);
+}
+.btn-outline:hover { background: var(--lime); color: var(--night); transform:translateY(-2px); }
+
+/* ── Typography ────────────────────── */
+.label { @apply font-sans text-[10px] tracking-[0.4em] uppercase font-semibold; color:var(--lime); }
+.section-title { @apply font-display text-snow leading-[1.05]; font-size: clamp(2rem, 5vw, 3.75rem); }
+.body-text { @apply font-body text-lg leading-relaxed; color: var(--silver); }
+
+/* ── Cards ─────────────────────────── */
+.card {
+  @apply bg-night-mid border border-white/5 transition-all duration-300;
+}
+.card:hover {
+  border-color: rgba(122,179,64,0.25);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(122,179,64,0.1);
+}
+
+/* ── Image zoom ─────────────────────── */
+.img-zoom { overflow: hidden; }
+.img-zoom img,.img-zoom > div { transition: transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+.img-zoom:hover img,.img-zoom:hover > div { transform: scale(1.05); }
+
+/* ── Forms ──────────────────────────── */
+.form-input {
+  @apply w-full bg-transparent border-b text-snow font-body text-lg py-3 px-0
+         focus:outline-none transition-colors duration-300 placeholder:text-muted/50;
+  border-color: rgba(255,255,255,0.12);
+}
+.form-input:focus { border-color: var(--lime); }
+
+/* ── Review stars ───────────────────── */
+.stars { color: var(--lime); letter-spacing: 2px; }
+
+/* ── Blockquote ─────────────────────── */
+blockquote.styled {
+  @apply font-body italic leading-relaxed pl-6;
+  border-left: 2px solid rgba(122,179,64,0.4);
+  color: rgba(184,200,186,0.85);
+  font-size: 1.2rem;
+}
+
+/* ── Badge SEO ville ────────────────── */
+.city-badge {
+  @apply inline-flex items-center gap-1.5 font-sans text-[10px] tracking-widest uppercase px-3 py-1.5 transition-all duration-200;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--silver);
+}
+.city-badge:hover { border-color: rgba(122,179,64,0.4); color: var(--lime); }
+
+/* ── Stat ───────────────────────────── */
+.stat-num { @apply font-display; font-size: clamp(2.5rem, 5vw, 4rem); color: var(--lime); }
