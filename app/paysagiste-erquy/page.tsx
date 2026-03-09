@@ -6,7 +6,7 @@ import ScrollRevealWrapper from '@/components/ScrollRevealWrapper';
 
 export const metadata: Metadata = {
   title: 'Paysagiste à Erquy (22) — Terrasse, Clôture & Jardin | Lemée Paysage',
-  description: 'Lemée Paysage, votre paysagiste à Erquy : terrasse bois ou pierre, clôture aluminium, massifs, bassins. Devis gratuit. Intervention rapide sur Erquy et le Cap d'Erquy.',
+  description: "Lemée Paysage, votre paysagiste à Erquy : terrasse bois ou pierre, clôture aluminium, massifs, bassins. Devis gratuit. Intervention rapide sur Erquy et le Cap d'Erquy.",
   keywords: ['paysagiste erquy','terrasse erquy','clôture aluminium erquy','aménagement jardin erquy','paysagiste cap erquy'],
   alternates: { canonical: `${SITE_URL}/paysagiste-erquy` },
 };

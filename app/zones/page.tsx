@@ -4,7 +4,7 @@ import { SITE_URL, AREA_SERVED } from '@/lib/seo';
 import ScrollRevealWrapper from '@/components/ScrollRevealWrapper';
 
 export const metadata: Metadata = {
-  title: 'Zones d\'intervention — Paysagiste Bretagne | Lemée Paysage',
+  title: "Zones d\'intervention — Paysagiste Bretagne | Lemée Paysage",
   description: "Lemée Paysage intervient dans tout le littoral breton : Pléneuf-Val-André, Lamballe, Erquy, Saint-Brieuc, Dinan, Saint-Malo, Rennes. Paysagiste Côtes-d'Armor et Bretagne.",
   alternates: { canonical:`${SITE_URL}/zones` },
 };
